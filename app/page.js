@@ -2,13 +2,6 @@ import Link from "next/link";
 import { Nav, Reveal, Footer } from "@/components/Site";
 import { CASE_STUDIES } from "@/lib/case-studies";
 
-const PROOF_POINTS = [
-  { num: "$100M+", label: "moved through PayPal↔Venmo" },
-  { num: "195", label: "integrations since 2023" },
-  { num: "8", label: "production agents" },
-  { num: "50+", label: "skills shipped as Team OS" },
-];
-
 const PRINCIPLES = [
   {
     title: "Build the evaluation before you ask anyone to trust the system.",
@@ -45,29 +38,18 @@ export default function Home() {
       <main>
         <section className="hero-section">
           <div className="mx-auto max-w-3xl px-6">
-            <div className="eyebrow-row">
-              <span className="status-dot" aria-hidden="true"></span>
-              <p className="eyebrow">Priyanka Maskar · Lead Product Manager, PayPal World</p>
-            </div>
+            <p className="eyebrow">Priyanka Maskar</p>
             <h1 className="hero-headline mt-4 text-4xl sm:text-5xl">
-              Shipping agentic AI into <span className="accent">production payments infrastructure.</span>
+              Everyone&rsquo;s demoing agentic AI.{" "}
+              <span className="accent">I build the part that makes it trustworthy enough to ship.</span>
             </h1>
             {/* TODO: pass over this paragraph in your own voice */}
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-              I own query understanding, multi-source retrieval, and retrieval trust for a headless,
-              agentic-first system spanning servicing, technical support, and analytics across
-              PayPal&rsquo;s global wallet network &mdash; and the evaluation infrastructure that keeps
-              it trustworthy enough to run in production.
+              I started in data engineering, drifted into product, and kept landing on the same
+              problem: agentic AI is easy to demo and hard to actually trust. Most recently that meant
+              taking an agentic platform from 0&rarr;1 &mdash; and building the evaluation layer
+              underneath it that keeps it honest once it&rsquo;s live.
             </p>
-
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 proof-grid">
-              {PROOF_POINTS.map((p) => (
-                <div className="proof-item" key={p.label}>
-                  <div className="num font-mono">{p.num}</div>
-                  <div className="label">{p.label}</div>
-                </div>
-              ))}
-            </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a className="btn-primary" href="#work">
