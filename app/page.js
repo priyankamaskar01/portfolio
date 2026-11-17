@@ -158,7 +158,7 @@ export default function Home() {
               <div className="work-card" style={{ cursor: "default" }}>
                 <div className="work-card-top">
                   <div>
-                    <p className="tag">Personal AI project · Concept</p>
+                    <p className="tag">Personal AI project · Prototype</p>
                     <h3>Between</h3>
                   </div>
                 </div>
@@ -167,13 +167,13 @@ export default function Home() {
                   help one partner notice what keeps happening before a disagreement turns into the same
                   old argument. Safety screening runs before anything resembling coaching, partner
                   participation is optional and consent-driven, and sensitive cases route to real support
-                  resources rather than the agent&rsquo;s own advice. A concept and prototype, not a
-                  clinical tool or a replacement for licensed care.
+                  resources rather than the agent&rsquo;s own advice. A working prototype, not a clinical
+                  tool or a replacement for licensed care &mdash; still figuring out whether it&rsquo;s
+                  worth taking further than a personal tool.
                 </p>
-                {/* TODO: this description is adapted from the brief you shared for this project —
-                    please confirm the specifics (safety screening, consent flow, routing behavior) are
-                    accurate before this goes live, and let me know if you'd like a link or a stronger
-                    disclaimer line. */}
+                {/* TODO: confirm the technical specifics here (exactly how safety screening, consent,
+                    and routing work under the hood) are accurate, and let me know if/when you want a
+                    demo link added once you're comfortable sharing one. */}
               </div>
             </div>
           </Reveal>
