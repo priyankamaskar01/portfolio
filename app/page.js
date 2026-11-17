@@ -29,6 +29,11 @@ const PRINCIPLES = [
 
 const AGENTS = ["Transactions", "Disputes", "Analytics", "SRE", "Participants", "Jira", "Docs / RAG", "Cases"];
 
+const MOTIF_NODES = [0, 60, 120, 180, 240, 300].map((deg) => {
+  const rad = (deg * Math.PI) / 180;
+  return { x: 160 + 95 * Math.cos(rad), y: 160 + 95 * Math.sin(rad) };
+});
+
 export default function Home() {
   const [featured, ...rest] = CASE_STUDIES;
 
@@ -37,35 +42,52 @@ export default function Home() {
       <Nav />
       <main>
         <section className="hero-section">
-          <div className="mx-auto max-w-3xl px-6">
-            <p className="eyebrow">Priyanka Maskar</p>
-            <h1 className="hero-headline mt-4 text-4xl sm:text-5xl">
-              Everyone&rsquo;s demoing agentic AI.{" "}
-              <span className="accent">I build the part that makes it trustworthy enough to ship.</span>
-            </h1>
-            {/* TODO: pass over this paragraph in your own voice */}
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-              I started in data engineering, drifted into product, and kept landing on the same
-              problem: agentic AI is easy to demo and hard to actually trust. Most recently that meant
-              taking an agentic platform from 0&rarr;1 &mdash; and building the evaluation layer
-              underneath it that keeps it honest once it&rsquo;s live.
-            </p>
+          <div className="mx-auto max-w-5xl px-6 hero-grid">
+            <div>
+              <p className="eyebrow">Priyanka Maskar</p>
+              <h1 className="hero-headline mt-4 text-4xl sm:text-5xl">
+                Everyone&rsquo;s demoing agentic AI.{" "}
+                <span className="accent">I build the part that makes it trustworthy enough to ship.</span>
+              </h1>
+              {/* TODO: pass over this paragraph in your own voice */}
+              <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+                I started in data engineering, drifted into product, and kept landing on the same
+                problem: agentic AI is easy to demo and hard to actually trust. Most recently that meant
+                taking an agentic platform from 0&rarr;1 &mdash; and building the evaluation layer
+                underneath it that keeps it honest once it&rsquo;s live.
+              </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a className="btn-primary" href="#work">
-                Explore my work
-              </a>
-              <a className="link-ghost" href="mailto:priyankamaskar@gmail.com">
-                Connect
-              </a>
+              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a className="btn-primary" href="#work">
+                  Explore my work →
+                </a>
+                <a className="btn-secondary" href="mailto:priyankamaskar@gmail.com">
+                  Connect
+                </a>
+              </div>
+            </div>
+            <div className="hero-motif" aria-hidden="true">
+              <svg viewBox="0 0 320 320" fill="none">
+                <circle className="motif-ring" cx="160" cy="160" r="130" stroke="currentColor" strokeWidth="1" strokeDasharray="2 7" />
+                <g className="motif-spin">
+                  {MOTIF_NODES.map((n, i) => (
+                    <g key={i}>
+                      <line className="motif-line" x1="160" y1="160" x2={n.x} y2={n.y} strokeWidth="1" />
+                      <circle className="motif-node" cx={n.x} cy={n.y} r="7" />
+                    </g>
+                  ))}
+                </g>
+                <circle className="motif-core" cx="160" cy="160" r="22" />
+              </svg>
             </div>
           </div>
         </section>
 
+        <section id="work" className="band">
         <div className="mx-auto max-w-3xl px-6">
-          <Reveal className="py-20" id="work">
+          <Reveal className="py-20">
             <p className="section-label">
-              <span className="mark" aria-hidden="true">✳</span>Selected work
+              <span className="idx">01</span>Selected work
             </p>
             <h2 className="section-heading">Products shipped. Systems trusted.</h2>
 
@@ -112,13 +134,17 @@ export default function Home() {
               ))}
             </div>
           </Reveal>
+        </div>
+        </section>
 
+        <section className="band band-alt">
+        <div className="mx-auto max-w-3xl px-6">
           <Reveal className="py-20">
             <p className="section-label">
-              <span className="mark" aria-hidden="true">✳</span>How I think about products
+              <span className="idx">02</span>How I think about products
             </p>
             <h2 className="section-heading">Principles, not a playbook.</h2>
-            <div className="mt-6">
+            <div className="principles-grid">
               {PRINCIPLES.map((p) => (
                 <div className="principle" key={p.title}>
                   <h3>{p.title}</h3>
@@ -128,10 +154,14 @@ export default function Home() {
               ))}
             </div>
           </Reveal>
+        </div>
+        </section>
 
+        <section className="band">
+        <div className="mx-auto max-w-3xl px-6">
           <Reveal className="py-20">
             <p className="section-label">
-              <span className="mark" aria-hidden="true">✳</span>Experiments
+              <span className="idx">03</span>Experiments
             </p>
             <h2 className="section-heading">Things I built because I needed them</h2>
             <div className="work-list">
@@ -177,10 +207,14 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
+        </div>
+        </section>
 
-          <Reveal className="py-20" id="writing">
+        <section id="writing" className="band band-alt">
+        <div className="mx-auto max-w-3xl px-6">
+          <Reveal className="py-20">
             <p className="section-label">
-              <span className="mark" aria-hidden="true">✳</span>Writing
+              <span className="idx">04</span>Writing
             </p>
             <h2 className="section-heading">Signals, Systems and Soul</h2>
             {/* TODO: swap in 2-4 specific post titles + links once you pick which ones to feature */}
@@ -192,10 +226,14 @@ export default function Home() {
               .
             </p>
           </Reveal>
+        </div>
+        </section>
 
+        <section className="band">
+        <div className="mx-auto max-w-3xl px-6">
           <Reveal className="py-20">
             <p className="section-label">
-              <span className="mark" aria-hidden="true">✳</span>About
+              <span className="idx">05</span>About
             </p>
             <h2 className="section-heading">Where this came from</h2>
             {/* TODO: this is a first draft — pass it for voice/accuracy before it's final */}
@@ -215,6 +253,7 @@ export default function Home() {
             </p>
           </Reveal>
         </div>
+        </section>
 
         <Footer />
       </main>

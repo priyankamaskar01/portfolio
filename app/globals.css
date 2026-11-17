@@ -180,7 +180,20 @@ body {
 
 /* Hero */
 .hero-section {
-  padding: 4.5rem 0 3.5rem;
+  padding: 4.5rem 0 4rem;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+  }
 }
 .eyebrow-row {
   display: flex;
@@ -213,6 +226,50 @@ body {
 .hero-headline .accent {
   color: var(--accent);
   font-style: italic;
+}
+
+/* Hero motif — decorative node diagram, desktop only */
+.hero-motif {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hero-motif {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+.hero-motif svg {
+  width: 17rem;
+  height: 17rem;
+  color: var(--border);
+}
+.motif-ring {
+  opacity: 0.7;
+}
+.motif-spin {
+  transform-origin: 160px 160px;
+  animation: motif-rotate 50s linear infinite;
+}
+.motif-line {
+  stroke: currentColor;
+  opacity: 0.4;
+}
+.motif-node {
+  fill: var(--accent-2);
+}
+.motif-core {
+  fill: var(--accent);
+}
+@keyframes motif-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motif-spin {
+    animation: none;
+  }
 }
 
 .proof-grid {
@@ -255,6 +312,25 @@ body {
   color: #fff;
   transform: translateY(-1px);
 }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
 .link-ghost {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.85rem;
@@ -270,6 +346,13 @@ body {
 }
 
 /* Section scaffolding */
+.band {
+  background: var(--bg);
+  transition: background 0.3s ease;
+}
+.band-alt {
+  background: var(--surface-2);
+}
 .section-label {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.78rem;
@@ -277,10 +360,23 @@ body {
   letter-spacing: 0.08em;
   color: var(--accent-2);
 }
-.section-label .mark {
+.section-label:has(.idx) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.section-label .idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--accent);
-  margin-right: 0.3rem;
-  font-size: 0.95em;
+  font-size: 0.68rem;
 }
 .section-heading {
   font-family: "Fraunces", Georgia, serif;
@@ -430,11 +526,13 @@ body {
   padding: 1.5rem;
   border-radius: 0.9rem;
   border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
   background: var(--surface);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .work-card:hover {
   border-color: var(--accent);
+  border-left-color: var(--accent-2);
   box-shadow: var(--shadow);
   transform: translateY(-2px);
 }
@@ -454,7 +552,7 @@ body {
 }
 .work-card h3 {
   font-family: "Fraunces", Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.32rem;
   color: var(--ink);
   margin-top: 0.3rem;
 }
@@ -483,12 +581,30 @@ body {
 }
 
 /* Principles (How I Think) */
-.principle {
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--border);
+.principles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
-.principle:first-of-type {
-  border-top: none;
+@media (min-width: 768px) {
+  .principles-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.principle {
+  padding: 1.4rem 1.5rem;
+  height: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.principle:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 .principle h3 {
   font-family: "Fraunces", Georgia, serif;
@@ -620,6 +736,16 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
+}
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.footer-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

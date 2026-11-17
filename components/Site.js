@@ -122,28 +122,51 @@ export function Reveal({ children, className = "", ...rest }) {
   );
 }
 
+const DocIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <path d="M14 2v6h6M9 13h6M9 17h6" />
+  </svg>
+);
+const MailIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-10 6L2 7" />
+  </svg>
+);
+const ExternalIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);
+
 export function Footer() {
   return (
     <footer id="contact" className="site-footer">
       <div className="site-footer-inner">
         <div>
-          <p className="font-mono text-sm text-ink">Dublin, CA</p>
-          <p className="font-mono text-xs text-muted mt-1">Building the agentic layer for PayPal World</p>
+          <p className="footer-name">Priyanka Maskar</p>
+          <p className="font-mono text-xs text-muted mt-1">Building agentic AI systems people can trust.</p>
         </div>
         <div className="footer-socials">
           <a className="link-ghost" href="/resume.pdf">
+            <DocIcon />
             Resume
           </a>
           <a className="link-ghost" href="mailto:priyankamaskar@gmail.com">
+            <MailIcon />
             Email
           </a>
           <a className="link-ghost" href="https://linkedin.com/in/priyankamaskar">
+            <ExternalIcon />
             LinkedIn
           </a>
           <a className="link-ghost" href="https://signalssystemssoul.substack.com">
+            <ExternalIcon />
             Substack
           </a>
           <a className="link-ghost" href="https://github.com/priyankamaskar01/portfolio">
+            <ExternalIcon />
             Source
           </a>
         </div>
