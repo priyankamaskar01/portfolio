@@ -44,17 +44,23 @@ export default async function CaseStudyPage({ params }) {
               <span className="num font-mono">{c.stat.value}</span>
               <span className="label">{c.stat.label}</span>
             </div>
+            <nav className="case-toc" aria-label="Jump to section">
+              {SECTION_ORDER.map(([key, label]) => (
+                <a key={key} href={`#${key}`}>{label}</a>
+              ))}
+              {c.sections.invite && <a href="#ask">Ask me</a>}
+            </nav>
           </Reveal>
 
           <Reveal className="pb-20">
             {SECTION_ORDER.map(([key, label]) => (
-              <div className="case-section" key={key}>
+              <div className="case-section" id={key} key={key}>
                 <p className="kicker">{label}</p>
                 <p>{c.sections[key]}</p>
               </div>
             ))}
             {c.sections.invite && (
-              <div className="invite-callout">
+              <div className="invite-callout" id="ask">
                 <p className="invite-label">Worth a conversation</p>
                 <p>{c.sections.invite}</p>
               </div>

@@ -539,9 +539,30 @@ body {
   color: var(--ink-muted);
   margin-top: 0.15rem;
 }
+.case-toc {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+.case-toc a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.case-toc a:hover {
+  color: var(--accent);
+}
 .case-section {
   padding: 1.5rem 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 5.5rem;
 }
 .case-section .kicker {
   font-family: "IBM Plex Mono", monospace;
