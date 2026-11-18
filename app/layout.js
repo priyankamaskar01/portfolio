@@ -3,7 +3,7 @@ import "./globals.css";
 export const metadata = {
   title: "Priyanka Maskar — Product",
   description:
-    "Product manager building agentic AI systems people can actually trust in production.",
+    "Product manager turning complex enterprise systems into usable, trustworthy AI-powered workflows.",
 };
 
 export default function RootLayout({ children }) {

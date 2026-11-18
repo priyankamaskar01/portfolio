@@ -146,7 +146,7 @@ export function Footer() {
       <div className="site-footer-inner">
         <div>
           <p className="footer-name">Priyanka Maskar</p>
-          <p className="font-mono text-xs text-muted mt-1">Building agentic AI systems people can trust.</p>
+          <p className="font-mono text-xs text-muted mt-1">Building AI products people can trust.</p>
         </div>
         <div className="footer-socials">
           <a className="link-ghost" href="/resume.pdf">

@@ -46,8 +46,8 @@ export default function Home() {
             <div>
               <p className="eyebrow">Priyanka Maskar</p>
               <h1 className="hero-headline mt-4 text-4xl sm:text-5xl">
-                I build agentic AI systems{" "}
-                <span className="accent">and the evaluation layer that makes them trustworthy enough to ship.</span>
+                I build AI products{" "}
+                <span className="accent">that turn complex enterprise systems into usable, trustworthy workflows.</span>
               </h1>
               {/* TODO: pass over this paragraph in your own voice */}
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
