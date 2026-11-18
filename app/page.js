@@ -16,7 +16,7 @@ const PRINCIPLES = [
   },
   {
     title: "Know precisely what's yours.",
-    why: "Scope creep in a case study is the fastest way to lose credibility with a technical interviewer.",
+    why: "Ambiguous ownership is where cross-functional handoffs stall — clarity on who owns what is what lets the rest of the team actually move.",
     evidence:
       "Owned wallet integrations for P2P and in-store checkout across PayPal–Venmo, WeChat, and UPI. Online checkout was in scope for the wider program — owned by another PM, not claimed here.",
   },
@@ -179,9 +179,10 @@ export default function Home() {
                 <p>
                   A forkable toolkit of Claude Code skills, a team-context memory library, and built-in
                   expert-reviewer agents &mdash; started as a fix for my own team&rsquo;s PRD and spec review
-                  cycle, now forked by other PayPal PM teams. First drafts went from 30+ minutes of editing
-                  to ready-to-use, with an engineer/exec/skeptic review in about 60 seconds versus a roughly
-                  two-week cross-functional cycle.
+                  cycle, now forked by other PayPal PM teams. A draft gets an engineer/exec/skeptic pass in
+                  about 60 seconds, catching gaps that used to only surface days into a cross-functional
+                  review &mdash; so the human review that follows starts from a stronger draft, not a first
+                  one.
                 </p>
               </div>
 
