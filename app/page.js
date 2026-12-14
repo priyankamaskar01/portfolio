@@ -189,12 +189,12 @@ export default function Home() {
             <p className="section-label">
               <span className="idx">03</span>Experiments
             </p>
-            <h2 className="section-heading">Things I built because I needed them</h2>
+            <h2 className="section-heading">Things I build because I need them</h2>
             <div className="work-list">
               <div className="work-card" style={{ cursor: "default" }}>
                 <div className="work-card-top">
                   <div>
-                    <p className="tag">AI-native team tooling</p>
+                    <p className="tag">AI-native team tooling · Built</p>
                     <h3>Team OS</h3>
                   </div>
                   <div style={{ textAlign: "right" }}>
@@ -223,7 +223,7 @@ export default function Home() {
               <div className="work-card" style={{ cursor: "default" }}>
                 <div className="work-card-top">
                   <div>
-                    <p className="tag">Personal AI project · Prototype</p>
+                    <p className="tag">Personal AI project · Building</p>
                     <h3>Between</h3>
                   </div>
                 </div>
