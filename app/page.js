@@ -4,15 +4,22 @@ import { CASE_STUDIES } from "@/lib/case-studies";
 
 const PRINCIPLES = [
   {
-    title: "Build the evaluation before you ask anyone to trust the system.",
-    why: "An agentic system that can't show its work doesn't get adopted, no matter how capable it is.",
+    title: "Building the agent is the easy part.",
+    why: "The hard part is the discovery underneath it — getting to the actual user problem, and being honest about whether it's really an agent problem, before reaching for an agentic workflow as the default answer.",
     evidence:
-      "Golden-query sets, consensus checks, and LLM-as-judge shipped alongside the agents themselves, not after.",
+      "Scoped the platform to the 8 specific workflows BizOps, Risk, and Engineering were already stitching together by hand — not every process that could technically carry an agent.",
   },
   {
-    title: "Decide platform choices with a bake-off, not a default.",
-    why: "\"Agentic\" is a decision with real lock-in. It deserves the same rigor as any build-vs-buy call.",
-    evidence: "Led the competitive analysis across contenders before committing to Vertex AI and Google ADK.",
+    title: "Infrastructure is where the time actually goes.",
+    why: "Data pipelines that are actually agent-ready, tool and connection setup, multi-tenancy across participants, model selection, and access control — none of it demos well, and all of it is what makes the build possible.",
+    evidence:
+      "Access is role-scoped and PII is filtered out before anything reaches the model — the plumbing underneath every agent response, not the part anyone shows in a demo.",
+  },
+  {
+    title: "Build the evaluation before you ask anyone to trust the system.",
+    why: "An agentic system that can't show its work doesn't get adopted, no matter how capable it is — and evaluation isn't a gate you clear once, it's a feedback loop that runs for as long as the system is live.",
+    evidence:
+      "Golden-query sets, consensus checks, and LLM-as-judge shipped alongside the agents themselves, not after — and still run against every change since.",
   },
   {
     title: "Know precisely what's yours.",
