@@ -40,7 +40,7 @@ export default function Home() {
           <div className="mx-auto max-w-5xl px-6 hero-grid">
             <div>
               <div className="eyebrow-row">
-                <span className="hero-avatar" aria-hidden="true">PM</span>
+                <img className="hero-avatar" src="/headshot.jpg" alt="" width={44} height={44} />
                 <p className="eyebrow">Priyanka Maskar</p>
               </div>
               <h1 className="hero-headline mt-4 text-4xl sm:text-5xl">

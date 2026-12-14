@@ -248,6 +248,7 @@ body {
   font-weight: 600;
   font-size: 1.05rem;
   box-shadow: var(--shadow);
+  object-fit: cover;
 }
 
 /* Hero art — soft abstract composition, desktop only */
