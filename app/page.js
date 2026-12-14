@@ -29,11 +29,6 @@ const PRINCIPLES = [
 
 const AGENTS = ["Transactions", "Disputes", "Analytics", "SRE", "Participants", "Jira", "Docs / RAG", "Cases"];
 
-const MOTIF_NODES = [0, 60, 120, 180, 240, 300].map((deg) => {
-  const rad = (deg * Math.PI) / 180;
-  return { x: 160 + 95 * Math.cos(rad), y: 160 + 95 * Math.sin(rad) };
-});
-
 export default function Home() {
   const [featured, ...rest] = CASE_STUDIES;
 
@@ -44,7 +39,10 @@ export default function Home() {
         <section className="hero-section">
           <div className="mx-auto max-w-5xl px-6 hero-grid">
             <div>
-              <p className="eyebrow">Priyanka Maskar</p>
+              <div className="eyebrow-row">
+                <span className="hero-avatar" aria-hidden="true">PM</span>
+                <p className="eyebrow">Priyanka Maskar</p>
+              </div>
               <h1 className="hero-headline mt-4 text-4xl sm:text-5xl">
                 I build AI products{" "}
                 <span className="accent">that turn complex enterprise systems into usable, trustworthy workflows.</span>
@@ -66,19 +64,42 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div className="hero-motif" aria-hidden="true">
+            <div className="hero-art" aria-hidden="true">
               <svg viewBox="0 0 320 320" fill="none">
-                <circle className="motif-ring" cx="160" cy="160" r="130" stroke="currentColor" strokeWidth="1" strokeDasharray="2 7" />
-                <g className="motif-spin">
-                  {MOTIF_NODES.map((n, i) => (
-                    <g key={i}>
-                      <line className="motif-line" x1="160" y1="160" x2={n.x} y2={n.y} strokeWidth="1" />
-                      <circle className="motif-node" cx={n.x} cy={n.y} r="7" />
-                    </g>
-                  ))}
+                <defs>
+                  <radialGradient id="artA" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" className="art-stop-a-0" />
+                    <stop offset="100%" className="art-stop-a-1" />
+                  </radialGradient>
+                  <radialGradient id="artB" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" className="art-stop-b-0" />
+                    <stop offset="100%" className="art-stop-b-1" />
+                  </radialGradient>
+                  <filter id="artSoft" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="16" />
+                  </filter>
+                </defs>
+                <g className="art-drift" filter="url(#artSoft)">
+                  <ellipse cx="128" cy="118" rx="95" ry="80" fill="url(#artA)" />
+                  <ellipse cx="202" cy="192" rx="82" ry="96" fill="url(#artB)" />
+                  <ellipse cx="168" cy="150" rx="52" ry="48" fill="url(#artA)" opacity="0.65" />
                 </g>
-                <circle className="motif-core" cx="160" cy="160" r="22" />
+                <circle className="art-core" cx="160" cy="160" r="5" />
               </svg>
+            </div>
+          </div>
+        </section>
+
+        <section className="metrics-section">
+          <div className="mx-auto max-w-5xl px-6">
+            <div className="metrics-strip">
+              {CASE_STUDIES.map((c) => (
+                <Link key={c.slug} href={`/work/${c.slug}`} className="metric-card">
+                  <span className="num">{c.stat.value}</span>
+                  <p className="label">{c.stat.label}</p>
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -115,21 +136,19 @@ export default function Home() {
               </div>
             </Link>
 
-            <div className="work-list">
+            <div className="work-rows">
               {rest.map((c) => (
-                <Link key={c.slug} href={`/work/${c.slug}`} className="work-card">
-                  <div className="work-card-top">
-                    <div>
-                      <p className="tag">{c.tag}</p>
-                      <h3>{c.title}</h3>
-                    </div>
-                    <div style={{ textAlign: "right" }}>
-                      <div className="stat-num">{c.stat.value}</div>
-                      <div className="stat-label">{c.stat.label}</div>
-                    </div>
+                <Link key={c.slug} href={`/work/${c.slug}`} className="work-row">
+                  <div className="work-row-title">
+                    <p className="tag">{c.tag}</p>
+                    <h3>{c.title}</h3>
+                    <p className="work-row-dek">{c.dek}</p>
                   </div>
-                  <p>{c.dek}</p>
-                  <span className="view-link">View case study →</span>
+                  <div className="work-row-stat">
+                    <div className="stat-num">{c.stat.value}</div>
+                    <div className="stat-label">{c.stat.label}</div>
+                    <span className="work-row-arrow" aria-hidden="true">→</span>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -184,6 +203,14 @@ export default function Home() {
                   review &mdash; so the human review that follows starts from a stronger draft, not a first
                   one.
                 </p>
+                <div className="mock-terminal">
+                  <div><span className="mt-prompt">$</span> team-os review prd.md</div>
+                  <div><span className="mt-eng">engineer</span> — refund endpoint contract is underspecified, add an idempotency key</div>
+                  <div><span className="mt-exec">exec</span> — no rollout risk section, add a rollback plan</div>
+                  <div><span className="mt-skeptic">skeptic</span> — &ldquo;90% adoption&rdquo; has no baseline, define today&rsquo;s number first</div>
+                  <div><span className="mt-ok">✓</span> ready for human review · 54s</div>
+                </div>
+                <p className="mock-terminal-caption">Illustrative — a sample run, not live output</p>
               </div>
 
               <div className="work-card" style={{ cursor: "default" }}>
