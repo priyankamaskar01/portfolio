@@ -48,6 +48,7 @@ export default async function CaseStudyPage({ params }) {
               {SECTION_ORDER.map(([key, label]) => (
                 <a key={key} href={`#${key}`}>{label}</a>
               ))}
+              {c.sections.decision && <a href="#decision">The decision</a>}
               {c.sections.invite && <a href="#ask">Ask me</a>}
             </nav>
           </Reveal>
@@ -57,6 +58,12 @@ export default async function CaseStudyPage({ params }) {
               <div className="case-section" id={key} key={key}>
                 <p className="kicker">{label}</p>
                 <p>{c.sections[key]}</p>
+                {key === "strategy" && c.sections.decision && (
+                  <div className="decision-callout" id="decision">
+                    <p className="decision-label">The decision I made</p>
+                    <p>{c.sections.decision}</p>
+                  </div>
+                )}
               </div>
             ))}
             {c.sections.invite && (
