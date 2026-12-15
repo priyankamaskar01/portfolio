@@ -157,6 +157,42 @@ body {
   color: var(--accent);
 }
 
+.nav-connect {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nav-connect:hover {
+  background: var(--accent-strong);
+  color: var(--bg);
+}
+@media (max-width: 480px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .nav-links {
+    gap: 0.4rem;
+  }
+  .nav-link,
+  .nav-connect {
+    font-size: 0.7rem;
+  }
+  .nav-connect {
+    padding: 0 0.55rem;
+  }
+}
+
 .theme-toggle {
   display: flex;
   align-items: center;

@@ -83,6 +83,14 @@ export function Nav() {
           <NextLink className="nav-link" href="/#contact">
             Contact
           </NextLink>
+          <a
+            className="nav-connect"
+            href="https://linkedin.com/in/priyankamaskar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
           <ThemeToggle />
         </nav>
       </div>
