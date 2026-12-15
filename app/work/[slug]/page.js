@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Nav, Reveal, Footer, BackLink } from "@/components/Site";
-import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies";
+import { CASE_STUDIES, getCaseStudy, AGENTS } from "@/lib/case-studies";
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((c) => ({ slug: c.slug }));
@@ -34,7 +34,7 @@ export default async function CaseStudyPage({ params }) {
     <>
       <Nav />
       <main>
-        <div className="mx-auto max-w-3xl px-6">
+        <div className="mx-auto max-w-4xl px-6">
           <Reveal className="py-16">
             <BackLink />
             <p className="section-label mt-6">{c.tag}</p>
@@ -44,7 +44,23 @@ export default async function CaseStudyPage({ params }) {
               <span className="num font-mono">{c.stat.value}</span>
               <span className="label">{c.stat.label}</span>
             </div>
-            <nav className="case-toc" aria-label="Jump to section">
+            {c.slug === "agentic-platform" && (
+              <div className="architecture-card mt-9" aria-hidden="true">
+                <p className="architecture-label">Orchestrator → 8 specialist agents</p>
+                <div className="feature-visual">
+                  <div className="agent-core">
+                    <span>Orchestrator</span>
+                    <small>intent → routing → evidence</small>
+                  </div>
+                  <div className="agent-grid">
+                    {AGENTS.map((a) => (
+                      <div key={a}>{a}</div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+            <nav className="case-toc mt-9" aria-label="Jump to section">
               {SECTION_ORDER.map(([key, label]) => (
                 <a key={key} href={`#${key}`}>{label}</a>
               ))}

@@ -71,7 +71,7 @@ export function Nav() {
     <header className="nav">
       <div className="nav-inner">
         <NextLink className="nav-logo" href="/">
-          PM
+          Priyanka
         </NextLink>
         <nav className="nav-links">
           <NextLink className="nav-link" href="/#work">
@@ -149,7 +149,7 @@ export function Footer() {
           <p className="font-mono text-xs text-muted mt-1">Building AI products people can trust.</p>
         </div>
         <div className="footer-socials">
-          <a className="link-ghost" href="/resume.pdf">
+          <a className="link-ghost" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
             <DocIcon />
             Resume
           </a>
@@ -157,17 +157,17 @@ export function Footer() {
             <MailIcon />
             Email
           </a>
-          <a className="link-ghost" href="https://linkedin.com/in/priyankamaskar">
+          <a className="link-ghost" href="https://linkedin.com/in/priyankamaskar" target="_blank" rel="noopener noreferrer">
             <ExternalIcon />
             LinkedIn
           </a>
-          <a className="link-ghost" href="https://signalssystemssoul.substack.com">
+          <a className="link-ghost" href="https://signalssystemssoul.substack.com" target="_blank" rel="noopener noreferrer">
             <ExternalIcon />
             Substack
           </a>
-          <a className="link-ghost" href="https://github.com/priyankamaskar01/portfolio">
+          <a className="link-ghost" href="https://github.com/priyankamaskar01/portfolio" target="_blank" rel="noopener noreferrer">
             <ExternalIcon />
-            Source
+            GitHub
           </a>
         </div>
       </div>
