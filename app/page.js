@@ -19,15 +19,9 @@ const PRINCIPLES = [
     evidence: "Golden-query sets, consensus checks, and LLM-as-judge shipped with the agents, not after. They still run on every change.",
   },
   {
-    title: "Know precisely what's yours.",
-    why: "Multiple PMs, overlapping surfaces. The easy failure is claiming the whole program instead of your actual slice — and that's exactly what stalls handoffs later.",
-    evidence:
-      "Owned wallet integrations for P2P and in-store checkout across PayPal–Venmo, WeChat, and UPI. Online checkout was someone else's — not claimed here.",
-  },
-  {
-    title: "Turn a personal fix into a team system.",
-    why: "The highest-leverage tools solve your own problem first.",
-    evidence: "Team OS started inside PayPal's AI transformation work. Other PM teams forked it from there.",
+    title: "Give AI your context before you ask it to build.",
+    why: "AI is only as useful as what it knows. Before building a product with it, write down how your team works, what the product does, and what the company cares about.",
+    evidence: "I put mine into Team OS: shared team and product notes, reusable AI instructions, and AI reviewers. Other PayPal PM teams now use it too.",
   },
 ];
 
@@ -184,9 +178,9 @@ export default function Home() {
                   </div>
                 </div>
                 <p>
-                  A forkable toolkit of Claude Code skills, a team-context memory library, and
-                  expert-reviewer agents &mdash; built to fix my own team&rsquo;s PRD and spec review cycle,
-                  now forked by other PayPal PM teams. A draft gets an engineer/exec/skeptic pass in about
+                  A shared starting kit that teaches AI about your team, product, and company:
+                  written context, reusable Claude Code skills, and AI reviewers. I built it to fix my own
+                  team&rsquo;s PRD and spec review cycle, and other PayPal PM teams now use it. A draft gets an engineer/exec/skeptic pass in about
                   60 seconds. Gaps that used to surface days into a cross-functional review show up before
                   the draft even gets sent.
                 </p>
